@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lexara — Legal Practice Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="brand-info">
+                    <h1>Lexara</h1>
+                    <span>Practice Assistant</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-tab="cases">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    <span>Cases</span>
+                </button>
+                <button class="nav-item" data-tab="reminders">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Reminders</span>
+                </button>
+                <button class="nav-item" data-tab="chat">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Chat Playground</span>
+                    <span class="badge">AI</span>
+                </button>
+                <button class="nav-item" data-tab="metrics">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span>Usage Metrics</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="avatar" id="user-avatar-initial">L</div>
+                    <div class="profile-details">
+                        <h4 id="sidebar-user-name">Lawyer Admin</h4>
+                        <p id="sidebar-user-email">Gmail status: Connecting...</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="header">
+                <div class="header-search">
+                    <span class="active-tab-title" id="current-tab-title">Dashboard</span>
+                </div>
+                <div class="header-actions">
+                    <div class="user-select-container">
+                        <label for="user-selector">Active Lawyer:</label>
+                        <select id="user-selector" class="user-select-dropdown">
+                            <!-- Populated dynamically -->
+                        </select>
+                        <button id="btn-new-user" class="btn-icon-plus" title="Add New User/Lawyer">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        </button>
+                    </div>
+                    <div class="system-status">
+                        <span class="status-dot online"></span>
+                        <span class="status-text">FastAPI & Bot Connected</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Tab Content Sections -->
+            <div class="content-body">
+
+                <!-- 1. DASHBOARD TAB -->
+                <section id="tab-dashboard" class="tab-pane active">
+                    <div class="dashboard-banner">
+                        <div class="banner-text">
+                            <h2>Welcome back, <span id="welcome-user-name">Counsel</span></h2>
+                            <p>Lexara is sync'd with your litigation calendar. Here is your practice overview for today.</p>
+                        </div>
+                        <div class="banner-action">
+                            <button class="btn btn-primary" onclick="switchTab('chat')">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                Chat with Lexara
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Statistics grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon case-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Active Cases</span>
+                                <h3 id="stat-active-cases" class="stat-value">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon reminder-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Pending Deadlines</span>
+                                <h3 id="stat-pending-reminders" class="stat-value">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon email-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Drafted Client Emails</span>
+                                <h3 id="stat-drafted-emails" class="stat-value">0</h3>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon token-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg>
+                            </div>
+                            <div class="stat-content">
+                                <span class="stat-label">Tokens Used (30d)</span>
+                                <h3 id="stat-tokens-used" class="stat-value">0</h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Double columns -->
+                    <div class="dashboard-grid">
+                        <!-- Upcoming Reminders -->
+                        <div class="grid-card">
+                            <div class="card-header">
+                                <h3>Urgent Deadlines</h3>
+                                <button class="btn-text" onclick="switchTab('reminders')">View All</button>
+                            </div>
+                            <div class="card-body">
+                                <div class="reminder-summary-list" id="dashboard-reminders-list">
+                                    <!-- Populated dynamically -->
+                                    <p class="placeholder-text">No upcoming deadlines.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Active Cases -->
+                        <div class="grid-card">
+                            <div class="card-header">
+                                <h3>Recent Cases</h3>
+                                <button class="btn-text" onclick="switchTab('cases')">Manage Cases</button>
+                            </div>
+                            <div class="card-body">
+                                <div class="case-summary-list" id="dashboard-cases-list">
+                                    <!-- Populated dynamically -->
+                                    <p class="placeholder-text">No active cases. Use the chat playground to tell Lexara about a case.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 2. CASES TAB -->
+                <section id="tab-cases" class="tab-pane">
+                    <div class="tab-header">
+                        <div class="tab-header-left">
+                            <p>Create, update, and manage case profiles, litigant details, and history.</p>
+                        </div>
+                        <div class="tab-header-right">
+                            <button class="btn btn-primary" id="btn-add-case">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Add Case
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="case-filter-bar">
+                        <button class="filter-btn active" data-status="all">All Cases</button>
+                        <button class="filter-btn" data-status="active">Active</button>
+                        <button class="filter-btn" data-status="adjourned">Adjourned</button>
+                        <button class="filter-btn" data-status="stayed">Stayed</button>
+                        <button class="filter-btn" data-status="concluded">Concluded</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table" id="cases-table">
+                            <thead>
+                                <tr>
+                                    <th>Case Title</th>
+                                    <th>Suit / Case Number</th>
+                                    <th>Court / Jurisdiction</th>
+                                    <th>Client Name</th>
+                                    <th>Status</th>
+                                    <th>Next Date</th>
+                                    <th class="text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cases-table-body">
+                                <!-- Populated dynamically -->
+                                <tr>
+                                    <td colspan="7" class="text-center placeholder-text">Loading cases...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+
+                <!-- 3. REMINDERS TAB -->
+                <section id="tab-reminders" class="tab-pane">
+                    <div class="tab-header">
+                        <div class="tab-header-left">
+                            <p>Track deadlines, filing timelines, and scheduled court hearings. Synchronizes with Telegram alerts.</p>
+                        </div>
+                        <div class="tab-header-right">
+                            <button class="btn btn-primary" id="btn-add-reminder">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                Create Reminder
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="reminders-container">
+                        <div class="reminders-column">
+                            <h3 class="column-title">Pending Deadlines</h3>
+                            <div class="reminder-list-full" id="pending-reminders-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                        <div class="reminders-column">
+                            <h3 class="column-title">Completed Tasks</h3>
+                            <div class="reminder-list-full" id="completed-reminders-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 4. CHAT PLAYGROUND TAB -->
+                <section id="tab-chat" class="tab-pane">
+                    <div class="chat-workspace">
+                        <div class="chat-main">
+                            <div class="chat-history-container" id="chat-messages">
+                                <!-- Welcome bubble -->
+                                <div class="chat-bubble assistant">
+                                    <div class="avatar">L</div>
+                                    <div class="bubble-content">
+                                        <p>Hello! I am <strong>Lexara</strong>, your legal practice assistant.</p>
+                                        <p>You can chat with me here just like in Telegram. Type court outcomes to save case memory, set deadlines, update client names, or ask me questions about legal procedures.</p>
+                                        <div class="suggestion-chips">
+                                            <button onclick="applySuggestion('Create a case called Adeyemi v GTBank, suit number SUIT/OY/123/2026, Oyo State High Court, client Mr Adeyemi')">📁 Create new case</button>
+                                            <button onclick="applySuggestion('In Adeyemi v GTBank, the court adjourned today to October 12 for hearing of our motion for extension of time.')">⚖️ Update court date</button>
+                                            <button onclick="applySuggestion('Draft an email to client about the adjournment in Adeyemi v GTBank')">📧 Draft client update email</button>
+                                            <button onclick="applySuggestion('What is the procedure to file a motion for default judgment in Nigeria?')">📚 Consult knowledge base</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="chat-input-bar">
+                                <form id="chat-form">
+                                    <input type="text" id="chat-input-field" placeholder="Type a message or instruction for Lexara..." autocomplete="off" required>
+                                    <button type="submit" class="btn btn-primary btn-send">
+                                        <span>Send</span>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Chat Sidebar (Actions and status) -->
+                        <div class="chat-status-sidebar">
+                            <h3>Active Workspace</h3>
+                            <p class="sidebar-description">As you chat, Lexara translates statements into structured database modifications.</p>
+                            
+                            <div class="status-group">
+                                <h4>Recent Actions Executed</h4>
+                                <ul class="actions-list-sidebar" id="executed-actions-history">
+                                    <li class="empty-list">No actions executed in this session.</li>
+                                </ul>
+                            </div>
+
+                            <div class="status-group">
+                                <h4>Google OAuth Integration</h4>
+                                <div class="oauth-status-card">
+                                    <div id="oauth-status-icon" class="status-badge error">Disconnected</div>
+                                    <p id="oauth-status-desc">Connect Gmail and Google Calendar to enable proactive sync.</p>
+                                    <button class="btn btn-secondary btn-sm" id="btn-connect-oauth">🔗 Authenticate Google</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- 5. METRICS TAB -->
+                <section id="tab-metrics" class="tab-pane">
+                    <div class="metrics-dashboard">
+                        <div class="tab-header">
+                            <div class="tab-header-left">
+                                <p>System usage logging, token consumption metrics, and service request distribution.</p>
+                            </div>
+                        </div>
+
+                        <div class="metrics-grid">
+                            <!-- Token costs -->
+                            <div class="metrics-card">
+                                <h4>Token Usage Breakdown</h4>
+                                <div class="token-usage-bar-container">
+                                    <div class="token-bar-label">
+                                        <span>Total Tokens Utilized</span>
+                                        <span id="metrics-total-tokens" class="bold">0</span>
+                                    </div>
+                                    <div class="token-progress-bar">
+                                        <div class="bar-fill" id="metrics-token-progress" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                                <div class="metrics-cost-display">
+                                    <span class="cost-lbl">Estimated API Cost (USD)</span>
+                                    <span class="cost-val" id="metrics-total-cost">$0.00</span>
+                                </div>
+                            </div>
+
+                            <!-- Activity distribution -->
+                            <div class="metrics-card">
+                                <h4>Activity Event Summary</h4>
+                                <div class="metrics-chart-list" id="metrics-events-list">
+                                    <p class="placeholder-text">Loading usage stats...</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Logs list -->
+                        <div class="logs-card">
+                            <div class="card-header">
+                                <h3>Full Operations Log</h3>
+                            </div>
+                            <div class="table-container">
+                                <table class="data-table log-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>Activity Event</th>
+                                            <th>Model Used</th>
+                                            <th>Tokens Used</th>
+                                            <th>Case ID</th>
+                                            <th>Details / Context</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="metrics-logs-body">
+                                        <tr>
+                                            <td colspan="6" class="placeholder-text text-center">Loading system logs...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== MODALS & DRAWERS ==================== -->
+
+    <!-- Case Details Drawer (Slide-out from Right) -->
+    <div class="drawer-overlay" id="case-drawer-overlay"></div>
+    <aside class="case-drawer" id="case-drawer">
+        <div class="drawer-header">
+            <h2 id="drawer-case-title">Case Details</h2>
+            <button class="btn-close" id="btn-close-drawer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+        </div>
+        <div class="drawer-body">
+            <div class="case-meta-section">
+                <div class="meta-row">
+                    <span class="meta-label">Suit Number:</span>
+                    <span class="meta-val" id="drawer-case-number">—</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Court:</span>
+                    <span class="meta-val" id="drawer-case-court">—</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Client Name:</span>
+                    <span class="meta-val" id="drawer-case-client-name">—</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Client Email:</span>
+                    <span class="meta-val" id="drawer-case-client-email">—</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Status:</span>
+                    <span class="status-badge" id="drawer-case-status">active</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Next Date:</span>
+                    <span class="meta-val bold text-primary" id="drawer-case-date">—</span>
+                </div>
+            </div>
+
+            <!-- Edit and close operations -->
+            <div class="drawer-actions">
+                <button class="btn btn-secondary btn-sm" id="btn-edit-case-drawer">Edit Case Info</button>
+                <button class="btn btn-danger btn-sm" id="btn-close-case-action">Conclude Case</button>
+            </div>
+
+            <hr class="divider">
+
+            <!-- Memories / Timeline -->
+            <div class="case-history-timeline">
+                <div class="timeline-header">
+                    <h3>Case Memory & Debriefs</h3>
+                    <button class="btn btn-secondary btn-sm" id="btn-add-memory">Add Note</button>
+                </div>
+                <div class="timeline-list" id="case-timeline-list">
+                    <!-- Populated dynamically -->
+                    <p class="placeholder-text">No memories recorded yet.</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Modal: Add / Edit User -->
+    <div class="modal-overlay" id="modal-user-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-user-title">Add New Lawyer Profile</h3>
+                <button class="btn-close" onclick="closeModal('modal-user-overlay')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="form-user">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="user-fullname">Full Name</label>
+                        <input type="text" id="user-fullname" required placeholder="e.g. Fola Adeyemi Esq.">
+                    </div>
+                    <div class="form-group">
+                        <label for="user-tgid">Telegram Chat ID</label>
+                        <input type="text" id="user-tgid" required placeholder="e.g. 6526829871">
+                        <p class="form-help">Enter the lawyer's numeric Telegram chat ID to sync Telegram alerts.</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-email">Professional Email</label>
+                        <input type="email" id="user-email" placeholder="e.g. fola.adeyemi@court.ng">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-user-overlay')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add / Edit Case -->
+    <div class="modal-overlay" id="modal-case-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-case-title-lbl">Add Case Profile</h3>
+                <button class="btn-close" onclick="closeModal('modal-case-overlay')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="form-case">
+                <input type="hidden" id="edit-case-id" value="">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="case-title">Case Title (Parties)</label>
+                        <input type="text" id="case-title" required placeholder="e.g. Adeyemi v. GTBank">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="case-suitnumber">Suit Number</label>
+                            <input type="text" id="case-suitnumber" placeholder="e.g. SUIT/OY/445/2024">
+                        </div>
+                        <div class="form-group">
+                            <label for="case-court">Court / Jurisdiction</label>
+                            <input type="text" id="case-court" placeholder="e.g. Oyo State High Court">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="case-clientname">Client Name</label>
+                            <input type="text" id="case-clientname" placeholder="e.g. Mr. Adeyemi">
+                        </div>
+                        <div class="form-group">
+                            <label for="case-clientemail">Client Email</label>
+                            <input type="email" id="case-clientemail" placeholder="e.g. client@example.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="case-status-dropdown">Status</label>
+                            <select id="case-status-dropdown">
+                                <option value="active">Active</option>
+                                <option value="adjourned">Adjourned</option>
+                                <option value="stayed">Stayed</option>
+                                <option value="concluded">Concluded</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="case-nextdate">Next Court Date</label>
+                            <input type="date" id="case-nextdate">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-case-overlay')">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="btn-save-case">Create Case</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Reminder -->
+    <div class="modal-overlay" id="modal-reminder-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Create Court Deadline</h3>
+                <button class="btn-close" onclick="closeModal('modal-reminder-overlay')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="form-reminder">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="rem-case-select">Link to Case</label>
+                        <select id="rem-case-select">
+                            <!-- Populated dynamically -->
+                            <option value="">(No Case Link / Custom Reminder)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rem-title">Deadline Title</label>
+                        <input type="text" id="rem-title" required placeholder="e.g. File Motion for Extension of Time">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rem-type">Deadline Type</label>
+                            <select id="rem-type">
+                                <option value="custom">Custom Reminder</option>
+                                <option value="court_date">Court Date</option>
+                                <option value="motion_deadline">Motion Deadline</option>
+                                <option value="filing_deadline">Filing Deadline</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="rem-duedate">Due Date</label>
+                            <input type="date" id="rem-duedate" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="rem-notes">Context / Notes</label>
+                        <textarea id="rem-notes" rows="3" placeholder="Provide extra description about this deadline..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-reminder-overlay')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Reminder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Memory -->
+    <div class="modal-overlay" id="modal-memory-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Record Case Memory</h3>
+                <button class="btn-close" onclick="closeModal('modal-memory-overlay')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="form-memory">
+                <input type="hidden" id="mem-case-id" value="">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="mem-type">Memory Type</label>
+                        <select id="mem-type">
+                            <option value="manual">Manual Entry / Case Note</option>
+                            <option value="debrief">Post-Court Debrief</option>
+                            <option value="system">System Audit Entry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mem-content">Content / Detailed Update</label>
+                        <textarea id="mem-content" rows="6" required placeholder="Type court proceedings updates, client interaction summaries, or case notes..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('modal-memory-overlay')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add to Case History</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript code -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
